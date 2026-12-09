@@ -1,12 +1,14 @@
 # C · Supercell [≡]
 
 ```c
-static inline uint64_t supercell(uint64_t w, uint64_t v, uint64_t f) { return w ^ ((w ^ v) & f); }
+KVI Kv1024 DtermSupercell1024(KvHot3 w,KvHot3 v,KvHot3 f){return ***w^((***w^***v)&***f);}
 ```
 
-Retained state `w` · incoming state `v` · field mask `f`.
+`KvHot3` = `***` · `KvDark7` = `*******` · original `Kv1024` formation.
 
-Three independent operands. Each selected bit takes its value from v; every other bit retains w. The field mask is a bit mask, not a hardware bus or an authorization boundary.
+Independent live handles: retained `w`, incoming `v`, field `f`. All three chains must resolve to readable 1024-bit vectors with valid lifetimes. The function returns a value; it does not write through a handle.
+
+[Seven-to-three field](example/field.c) uses the existing `DtermAsk3` boundary. No new scalar type or second Supercell.
 
 ```text
 w ─────┬───────────────────────────┐
@@ -15,43 +17,33 @@ v ────────┘        │
 f ─────────────────┘
 ```
 
-Difference `d = w ^ v` · event `e = d & f` · result `p = w ^ e`. Retain e to recover w as `p ^ e`. The result alone is not generally reversible.
+`e = (w ^ v) & f` · `p = w ^ e` · `w = p ^ e`
 
-Equivalent to `(w & ~f) | (v & f)`. The original artistic schematic incorrectly joins separate nets; the C definition is authoritative. Removing XOR without reformulation fails two of eight Boolean cases.
+Equivalent to `(w & ~f) | (v & f)`. The decorative README schematic is not a netlist; w, v and f must not be electrically shorted together.
 
-One header-only C11 primitive for unsigned words up to 64 bits, on hosts with uint64_t. Wider fields use the same primitive per word; no macros, allocation, external libraries or special ISA required by the primitive. This is masked state replacement, not a universal implementation of every C operation.
+## Field · execute
 
-## Field · 1024 bits
-
-From repository root, with GCC or Clang installed:
-
-**Windows (PowerShell, GCC)**
-
-```powershell
-gcc -std=c11 -O2 c/example/field.c -o field.exe
-.\field.exe
-```
-
-**Linux**
+After Nano Pulse installation, from the repository root:
 
 ```sh
-cc -std=c11 -O2 c/example/field.c -o field
-./field
+python c/example/field.py --verify
 ```
 
-Even lanes: AAAAAAAAAAAAAAAA → AA55AA55AA55AA55. Odd lanes remain unchanged.
-
-## Verify [≡]
+Linux: use `python3` if needed. Python 3 is only the optional example host for context serialization, native invocation and verification; no GCC, Clang or C compilation is used. On Linux an uninstalled checkout can use `python3 c/example/field.py --engine ./kvante --verify`.
 
 ```sh
-cc -std=c11 -O2 -Wall -Wextra -Werror -pedantic c/example/verify.c -o verify
-./verify
+python c/example/field.py AAAAAAAAAAAAAAAA 5555555555555555 0F0F0F0F0F0F0F0F
 ```
 
-Windows: use gcc and verify.exe; run .\verify.exe.
+Expected in every lane: event `0F0F0F0F0F0F0F0F` · result `A5A5A5A5A5A5A5A5`.
 
-Expected: PASS 200704 cases; removing XOR fails 2/8 Boolean inputs.
+## Elektrikal realization
 
-Includes all 4096 four-bit triples and 65536 deterministic 64-bit triples, plus zero/full masks for each 64-bit triple. Checks mux equivalence, untouched bits, selected bits, retained-event reversal and idempotence. The field example and verification are hosted programs using standard C I/O, unlike the dependency-free primitive itself.
+```text
+03 00  (w, v, f)    → e
+03 00  (w, e, ALL)  → p
+```
 
-Native Kvante binaries, opcode bus and existing vector core are unchanged.
+Two native Delta invocations with separate context values in a 392-byte context file, rewritten between calls. Each uses the existing 54-byte AVX2 kernel; the final reverse check is a third invocation. Sixteen 64-bit lanes, 128 bytes per vector, little-endian context. No serialized pointers. [C residual](example/verify.c) defines the expected zero vector for the live-handle interface. The C files specify that interface; the current native runner does not parse C text. This example is a composition of existing opcodes, not a new C compiler, fused opcode or physical-bus benchmark.
+
+Native emitter check (Linux x86-64): 8/8 Boolean cases, 256/256 deterministic randomized 1024-bit fields and all reversal checks passed using the existing 54-byte emitted Delta kernel. The full example CLI and Windows field execution still require a fresh run.

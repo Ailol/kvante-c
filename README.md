@@ -56,6 +56,8 @@ infer ~ sample.kv
 **a little**
  `wave '~'`
 
+[C · Supercell [≡]](c/README.md) · [Field example](c/example/field.py)
+
 ## Verify [≡]
 
 ```sh

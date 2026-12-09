@@ -1,7 +1,5 @@
-#ifndef NANO_SUPERCELL_H
-#define NANO_SUPERCELL_H
-#include <stdint.h>
-
-static inline uint64_t supercell(uint64_t w, uint64_t v, uint64_t f) { return w ^ ((w ^ v) & f); }
-
+#ifndef KV_SUPERCELL_H
+#define KV_SUPERCELL_H
+#include "../kvante.h"
+KVI Kv1024 DtermSupercell1024(KvHot3 w,KvHot3 v,KvHot3 f){return ***w^((***w^***v)&***f);}
 #endif
