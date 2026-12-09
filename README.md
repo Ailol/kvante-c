@@ -1,4 +1,5 @@
-# Kvante Nano 
+# naиo 
+### the elektrikal kompiler 
 #### No fabricated speed multipliers. Actual execution. Measurable results.
 
 **Native opcode formation · file execution · semantic inference**
