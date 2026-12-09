@@ -47,7 +47,11 @@ infer ~ sample.kv
 
 <div align="center">
  
-## jamming in programming(!)
+## bitflips
+
+<img width="1448" height="1086" alt="Nano Display Architecture Infographic" src="https://github.com/user-attachments/assets/13a1cbec-3215-43f5-980f-617bd362a1b3" />
+
+
 <img width="65%" alt="jambased" src="https://github.com/user-attachments/assets/ae8bdc79-8b62-46bf-8b7b-1412be3232ec" />
 
 
