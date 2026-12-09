@@ -1,4 +1,3 @@
-# Kvante Nano (`[= · ~ · ≡ · ∿]`)
 
 Freestanding, zero-compiler (`no gcc`, `no clang`, `no libc`) **1024 / 2048 / 4096-bit SIMD & pointer-depth execution substrate** with dual x86-64 + WebAssembly (`WATM`) opcode emission and **one-command unison self-install + self-run across Windows, Linux, macOS, and BSD**.
 
@@ -19,9 +18,10 @@ kvante showcase.c
 kvante main.c
 kvante sample.kv
 ```
+<img width="681" height="421" alt="the elektrikal drawio" src="https://github.com/user-attachments/assets/eee5ece4-e9aa-466e-9fd1-28de114d8a14" />#
 
-<img width="648" height="404" alt="image" src="https://github.com/user-attachments/assets/b849de4c-123c-4858-b2c3-983f38efb4a7" />
 
+Kvante Nano (`[= · ~ · ≡ · ∿]`)
 
 ---
 
