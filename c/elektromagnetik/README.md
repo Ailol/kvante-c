@@ -51,6 +51,8 @@ AMD EPYC 9V74, 15 samples per case, medians:
 - One repeated resident tile (100,000 native calls): 8.23 ns/tile.
 - 17,496 distinct prepared tiles: 215,629 ns/batch, 12.32 ns/tile.
 
+Independent repeat in the Linux container (same CPU model, 15 samples): 11.99 ns/tile for the repeated resident tile, 331,250 ns/batch (18.93 ns/tile) for the 17,496 distinct tiles. Host load and memory locality affect elapsed time.
+
 A full 36^3 grid has 46,656 sites and six updated components: 279,936 values, 17,496 logical 1024-bit tiles. The batch is a workload-sized JAM arithmetic proxy, not a full electromagnetic tik. It omits neighbor gathering, boundary handling, H-to-E dependencies, and state/event publication.
 
 Engineering targets, not verified on the user's CPU:
