@@ -19,12 +19,20 @@ Windows x64 / Linux x86-64 · no runtime compiler.
 
 **Windows**
 ```powershell
-git clone -b gp/phile https://github.com/Ailol/kvante-c.git; if ($?) { Set-Location kvante-c; .\nano-pulse.bat }
+git clone -b gp/phile https://github.com/Ailol/kvante-c.git; cd kvante-c
+```
+
+```powershell
+.\nano-pulse.bat
 ```
 
 **Linux**
 ```sh
-git clone -b gp/phile https://github.com/Ailol/kvante-c.git && cd kvante-c && sh ./nano-pulse.bat
+git clone -b gp/phile https://github.com/Ailol/kvante-c.git && cd kvante-c
+```
+
+```sh
+sh ./nano-pulse.bat
 ```
 
 Nano Pulse installs to `.local/bin` and runs the bundled sample. Reopen the terminal for PATH.
