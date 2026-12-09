@@ -1,15 +1,17 @@
-# TIMD · tik interaction [Σ · ≡]
+# KATM · TIMD · tik interaction [Σ · ≡]
 
 TIMD is the pulse-interaction contract; TIMT denotes the transition layer
-in this draft, not a hardware instruction classification. WATM is the
+in this draft, not a hardware instruction classification. KATM is the
 simulation reference. No SIMD instructions are used in this fixture.
 One retained Kore, nested 4096 / 2048 / 1024 views. No periodic activation.
 
 Run node timd/korrekt.cjs from repository root for development verification.
-Node is not a new Kvante runtime dependency. The scalar scalar module
-is explicitly encoded; WATM text is a corresponding readable representation,
-not separately assembled or round-trip verified. The bytecode was executed
-in Node v22.16.0 and passed 16,583 assertions. The fixture checks bitwise
+Node is not a new Kvante runtime dependency. The 146-byte scalar simulation module uses standard WebAssembly bytecode.
+The .katm source is its readable representation, not an independently
+implemented instruction format or a separately assembled source.
+The previously committed hex omitted one parameter-type byte; katm.hex
+restores the verified fixture. The bytecode was executed
+in Node v22.16.0 and passed 16,583 assertions after renaming. The fixture checks bitwise
 commit against an independent per-bit oracle, carry grouping/identity,
 view aliasing, unknown/denied bits, cancellation and no/invalid pulse.
 It is not a complete 4096-bit atomic commit, native runner, physical optics
@@ -43,3 +45,8 @@ F50 expected_event must come from an independent oracle.
 No claim that Supercell alone evaluates arbitrary algorithms: the candidate
 operator must be defined and verified before the commit primitive.
 Triad channels, numerical candidate binding and native integration remain open.
+
+Model composition target: trained weight payload at most 1% of the complete
+serialized model representation (weights, executable structure, retained
+state, metadata and other required model data). This is a design hypothesis,
+not a measured result; report actual sizes and independent quality tests.

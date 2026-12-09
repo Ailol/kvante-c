@@ -1,6 +1,7 @@
+katm: "kvante watm"
 timd: "tik interaction"
 timt: "transition"
-simulation: "watm"
+simulation: "katm"
 activation: "pulse"
 kore: "ask(4096, 2048, 1024)"
 nano: "kore[4096]"

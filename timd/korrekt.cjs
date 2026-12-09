@@ -1,5 +1,5 @@
 const fs=require('node:fs'),assert=require('node:assert/strict');
-const {exports:{supercell,carry,nit}}=new WebAssembly.Instance(new WebAssembly.Module(Buffer.from(fs.readFileSync(__dirname+'/timd.hex','utf8').trim(),'hex')));
+const {exports:{supercell,carry,nit}}=new WebAssembly.Instance(new WebAssembly.Module(Buffer.from(fs.readFileSync(__dirname+'/katm.hex','utf8').trim(),'hex')));
 const U=x=>BigInt.asUintN(64,x), M=(1n<<64n)-1n;
 let count=0,seed=123456789n;
 function rnd(){seed=U(seed^(seed<<13n));seed=U(seed^(seed>>7n));seed=U(seed^(seed<<17n));return seed}
@@ -16,4 +16,4 @@ for(let i=0;i<4;i++)check(kore.subarray(i*16,(i+1)*16).buffer,kore.buffer);
 for(let i=0;i<2;i++)check(kore.subarray(i*32,(i+1)*32).buffer,kore.buffer);
 check(kore,initial);
 for(let i=0;i<64;i++){let [n,e]=supercell(kore[i],~kore[i],M,M,M,M,1).map(U);let [n2,e2]=supercell(n,kore[i],M,M,M,M,1).map(U);check(n2,kore[i]);check(nit(...nit(0n,0n,e),e2).map(U),[0n,M]);check(supercell(kore[i],0n,0n,M,M,M,1).map(U),[kore[i],0n]);}
-console.log(JSON.stringify({assertions:count,scope:'scalar WATM fixture, 64 lanes per 4096-bit Kore; no optics or native execution'},null,2));
+console.log(JSON.stringify({assertions:count,scope:'scalar KATM fixture, 64 lanes per 4096-bit Kore; no optics or native execution'},null,2));
