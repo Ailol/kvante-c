@@ -43,15 +43,20 @@ infer ~ sample.kv
 <br />
 <br />
 
-# Light schematics
+# 1 c to rule them all
 
-![Mikro startup](docs/svg/hosts.svg)
+<img width="904" height="476" alt="image" src="https://github.com/user-attachments/assets/2ca31b64-065d-4018-a8d7-f566c89f280d" />
+
 
 **Elektrikal · и** · native opcodes · x86-64 · AVX2
 
 ![Signal · Elektrikal · Quant · Pheel · Tiks](docs/svg/formation.svg)
 
-|
+
+**lil' something of old info**
+
+![Mikro startup](docs/svg/hosts.svg)
+
 
 **a little**
  `wave '~'`
