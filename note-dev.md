@@ -1,6 +1,6 @@
 ```yaml
 katm: "kvante watm"
-timd: "tik interaction"
+timd: "tensik interaktional mol decayer"
 timt: "transition"
 supercell: "inferrence"
 phibrezs: "carry"

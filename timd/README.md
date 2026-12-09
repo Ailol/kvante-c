@@ -1,7 +1,9 @@
-# KATM · TIMD · tik interaction [Σ · ≡]
+# KATM · TIMD · tensik interaktional mol decayer [Σ · ≡]
 
-TIMD is the pulse-interaction contract; TIMT denotes the transition layer
-in this draft, not a hardware instruction classification. KATM is the
+TIMD (tensik interaktional mol decayer) is Kvante's proposed interaction-native
+counterpart to the SIMD execution model. Tik interaction remains its semantic
+role; TIMT denotes the transition layer. TIMD is not yet an independent hardware
+instruction set or a validated physical molecular-decay model. KATM is the
 simulation reference. No SIMD instructions are used in this fixture.
 One retained Kore, nested 4096 / 2048 / 1024 views. No periodic activation.
 
