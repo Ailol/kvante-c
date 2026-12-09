@@ -62,22 +62,9 @@ infer ~ sample.kv
 
 [C · Supercell [≡]](c/README.md) · [Field example](c/example/field.py)
 
-## Verify [≡]
 
-```sh
-sh tests/test-phile.sh ./kvante && python3 tests/test-elektrikal.py ./kvante && sh tests/test-routes.sh ./kvante
-```
-
-Expected inference: `D7D7D7D7D7D7D7D7` + 15 × `2727272727272726`.
-
-Linux regression requires Python 3. File execution retains its legacy mapping; inference executes deterministic vector operations. Tiks converts 100 ns ticks, not measured latency.
-
-[Reference](REFERENCE.md) · [Source archive](https://github.com/Ailol/kvante-c/archive/refs/heads/main.zip)
-
-<sub>The checked-in kvante.zip is an earlier snapshot with unconfirmed integrity; use the Git checkout or GitHub source archive.</sub>
-
-**Respect the scales. Respect the senses.**
 
 <img width="30%" alt="Neon NANO DIVISION Emblem" src="https://github.com/user-attachments/assets/79d883e3-c410-4d0b-8511-64b078fc2ed3" />
 
+**Respect the scales.**
 </div>
