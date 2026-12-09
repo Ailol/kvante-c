@@ -25,7 +25,7 @@ pfysiczs:
   role: "the_kvante_interakt"
   interakt: "supercell(kvante_interakt(tik_prime & phibrezs))"
   stabiliser: "settle_til_stable(kvante_state, interakt_target, pfysiczs_damp, epsilon, max_steps)"
-  time: "elapsed_monotonic_seconds"
+  time: "monotonic_tik"
 fysikk:
   role: "t_vektors_recycled_safetensors"
   interakt: "supercell(recycled_safetensors -> t_vektors)"

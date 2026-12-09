@@ -1,16 +1,16 @@
-.observe(anchor,t_anchor,t_now,tau) {
-    require finite(anchor,t_anchor,t_now,tau);
+.observe(anchor,tik_anchor,tik_now,tau_tik) {
+    require finite(anchor,tik_anchor,tik_now,tau_tik);
     require anchor >= 0 && anchor <= 1;
-    require tau > 0 && t_now >= t_anchor;
-    yield anchor * exp(-(t_now-t_anchor)/tau);
+    require tau_tik > 0 && tik_now >= tik_anchor;
+    yield anchor * exp(-(tik_now-tik_anchor)/tau_tik);
 }into(~);
 
-.pulse_step(anchor,t_anchor,t_now,tau,impulse,admitted) {
-    a = observe(anchor,t_anchor,t_now,tau);
-    if !admitted { yield anchor,t_anchor; }
+.pulse_step(anchor,tik_anchor,tik_now,tau_tik,impulse,admitted) {
+    a = observe(anchor,tik_anchor,tik_now,tau_tik);
+    if !admitted { yield anchor,tik_anchor; }
     require finite(impulse);
     require impulse > 0 && impulse <= 1;
-    yield min(1,a+impulse),t_now;
+    yield min(1,a+impulse),tik_now;
 }into(≡);
 
 .settle_til_stable(x,target,q,epsilon,max_steps) {

@@ -1,5 +1,8 @@
 settings:
   neon:
+    role: "whole_visible_presentation_spectrum"
+    milli: "milli.json"
+    exposure: "independent_validation"
     interakt_to_phormulas:
       phase_and_spectrum:
         interakt: "supercell(coupling(phase & spectrum & partikles))"
@@ -26,7 +29,7 @@ settings:
         interakt: "supercell(tikker(human_interaction_decay))"
         feeds: [F51]
         defaults:
-          tau_human_s: 0.35
+          tau_human_tik: 0.35
           min_active_threshold: 0.05
       quantum_darkness_and_fysikk_vektors:
         interakt: "supercell(recycled_safetensors -> t_vektors & darkness_field)"

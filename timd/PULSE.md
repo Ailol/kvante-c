@@ -33,3 +33,9 @@ Run node timd/korrekt-pulse.cjs for the independent development reference.
 1847 assertions passed in an ECMAScript reference execution.
 This does not execute QL/KATM or implement the native runtime, privacy
 enforcement, numerical candidate adapters, or full stabiliser pipeline.
+
+Tik is the time quantity itself, expressed in seconds; milli = 0.001 tik.
+Completed pulse steps are counted separately, not treated as seconds.
+F51 uses tik_anchor, tik_now and tau_human_tik. The milli.json spectral
+baseline is a numerical reference, not an executable optics model or
+measured display output. No runtime changes in this revision.
