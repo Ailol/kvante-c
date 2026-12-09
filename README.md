@@ -60,8 +60,5 @@ infer ~ sample.kv
 
 <img width="65%" alt="download" src="https://github.com/user-attachments/assets/11f0f264-0461-4db5-a74f-d120689752eb" />
 
-
-<img width="30%" alt="Neon NANO DIVISION Emblem" src="https://github.com/user-attachments/assets/79d883e3-c410-4d0b-8511-64b078fc2ed3" />
-
 **Respect the scales.**
 </div>
