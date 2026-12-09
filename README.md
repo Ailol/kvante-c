@@ -9,17 +9,6 @@
 
 <img width="2172" height="724" alt="Nano Supercell Logic Schematic (1)" src="https://github.com/user-attachments/assets/6c3c6e21-c7ac-4f9a-bbd5-e9897290f382" />
 
-# nano pulse
-
-**Elektrikal · и** · native opcodes · x86-64 · AVX2
-
-![Signal · Elektrikal · Quant · Pheel · Tiks](docs/svg/formation.svg)
-
-| Command | Formation |
-| --- | --- |
-| `kvante -` | File execution |
-| `infer ~` | Semantic inference |
-
 ## Start
 
 
@@ -33,7 +22,7 @@
 sh ./nano-pulse.bat
 ```
 
-## Run [≡]
+## nano pulse [≡]
 
 ```sh
 kvante - sample.kv
@@ -42,7 +31,11 @@ infer ~ sample.kv
 
 ![Mikro startup](docs/svg/hosts.svg)
 
+**Elektrikal · и** · native opcodes · x86-64 · AVX2
 
+![Signal · Elektrikal · Quant · Pheel · Tiks](docs/svg/formation.svg)
+
+|
 
 **a little**
  `wave '~'`
