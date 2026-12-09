@@ -17,7 +17,7 @@
 ## Start
 
 ```sh
-git clone https://github.com/Ailol/kvante-c.git
+git clone -b gp/elektromagnetik https://github.com/Ailol/kvante-c.git
 ```
 
 ## Install locally
@@ -45,7 +45,7 @@ infer ~ sample.kv
 infer
 ```
 
-[Legacy Fabrik fallback](legacy/c/fb/README.md) · previous desktop canvas (Python 3 + Tk). Not the Kvante-C foundation.
+Legacy Fabrik fallback.
 
 
 
