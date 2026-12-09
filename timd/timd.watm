@@ -1,0 +1,40 @@
+(module
+  (func (export "supercell") (param $w i64) (param $v i64) (param $known i64) (param $candidate_known i64) (param $field i64) (param $admitted i64) (param $pulse i32) (result i64 i64)
+    (local $event i64)
+    local.get $pulse
+    i32.const 1
+    i32.eq
+    if
+      local.get $w
+      local.get $v
+      i64.xor
+      local.get $known
+      i64.and
+      local.get $candidate_known
+      i64.and
+      local.get $field
+      i64.and
+      local.get $admitted
+      i64.and
+      local.set $event
+    end
+    local.get $w
+    local.get $event
+    i64.xor
+    local.get $event)
+  (func (export "carry") (param $ga i64) (param $pa i64) (param $gb i64) (param $pb i64) (result i64 i64)
+    local.get $gb
+    local.get $pb
+    local.get $ga
+    i64.and
+    i64.or
+    local.get $pb
+    local.get $pa
+    i64.and)
+  (func (export "nit") (param $net i64) (param $activity i64) (param $event i64) (result i64 i64)
+    local.get $net
+    local.get $event
+    i64.xor
+    local.get $activity
+    local.get $event
+    i64.or))
