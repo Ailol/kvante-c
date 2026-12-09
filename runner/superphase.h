@@ -1,4 +1,4 @@
-#include "../superphase.h"
+#include "../superphase/superphase.h"
 __asm__(".text\n.p2align 4\n.global KvSuperphase\nKvSuperphase:\n.incbin \"" KV_SUPERPHASE_NATIVE "\"\n.global KvSuperphaseEnd\nKvSuperphaseEnd:\n");
 extern unsigned char KvSuperphase[],KvSuperphaseEnd[];
 typedef unsigned (__attribute__((ms_abi)) *PhaseKernel)(void *);

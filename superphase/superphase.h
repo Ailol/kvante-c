@@ -3,7 +3,7 @@
 #define KV_SUPERPHASE_OPCODE 0x0D
 #define KV_SUPERPHASE_TOKEN "0D"
 #define KV_SUPERPHASE_TOKEN_LOWER "0d"
-#define KV_SUPERPHASE_NATIVE "superphase/superphase.op"
+#define KV_SUPERPHASE_NATIVE "superphase/superphase/superphase.op"
 #define KV_SUPERPHASE_SIDE 36u
 #define KV_SUPERPHASE_SITES (KV_SUPERPHASE_SIDE*KV_SUPERPHASE_SIDE*KV_SUPERPHASE_SIDE)
 #endif

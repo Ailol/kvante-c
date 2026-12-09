@@ -119,7 +119,7 @@ static int print_vector(const Size *a) {
 }
 #include "timd.h"
 #include "superphase.h"
-#include "../superinfer.h"
+#include "../superinfer/superinfer.h"
 static int semantic(const Char *src,const Char *ctxfile) {
     long r=read_all(src); if (r<=0 || r>LIMIT || input[r-1]!=0) return 3;
     Size n=(Size)r; int need_avx=0;

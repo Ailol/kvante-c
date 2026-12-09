@@ -1,5 +1,5 @@
 #define KV_SUPERCELL_OPCODE_ONLY
-#include "../supercell.h"
+#include "../supercell/supercell.h"
 #undef KV_SUPERCELL_OPCODE_ONLY
 __asm__(".text\n.p2align 4\n.global KvTimd\nKvTimd:\n.incbin \"" KV_SUPERCELL_NATIVE "\"\n.global KvTimdEnd\nKvTimdEnd:\n");
 extern unsigned char KvTimd[],KvTimdEnd[];
