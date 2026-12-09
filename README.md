@@ -1,5 +1,9 @@
-# naиo 
-### the elektrikal kompiler 
+<div align="center">
+<img width="1890" height="832" alt="Nano Expression — GCD Dedication (2)" src="https://github.com/user-attachments/assets/2ca33362-1c93-418a-ad18-6bdcc3af67f4" />
+</div>
+
+
+##  the elektrikal kompiler 
 **Native opcode formation · file execution · semantic inference**
 
 ```text
