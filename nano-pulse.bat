@@ -15,13 +15,7 @@ for %%F in (fb.py canvas.py) do copy /Y "%D%c\fb\%%F" "%FB%\c\fb\%%F" >nul || ex
 for %%F in (verify.py projection.py jam.hex) do copy /Y "%D%c\elektromagnetik\%%F" "%FB%\c\elektromagnetik\%%F" >nul || exit /b 1
 for %%F in (np.nml fabrik.ntml) do copy /Y "%D%.ntml\%%F" "%FB%\.ntml\%%F" >nul || exit /b 1
 powershell -NoProfile -Command "$b=$env:BIN;$p=[Environment]::GetEnvironmentVariable('Path','User');if(($p -split ';') -notcontains $b){[Environment]::SetEnvironmentVariable('Path',($p+';'+$b).Trim(';'),'User')}" || exit /b 1
-if "%~1"=="" (
-  "%BIN%\kvante.exe" - "%D%sample.kv" || exit /b 1
-  call "%BIN%\infer.cmd" - "%D%sample.kv"
-) else (
-  "%BIN%\kvante.exe" %*
-)
-exit /b %errorlevel%
+exit /b 0
 CMDBLOCK
 set -eu
 case "$(uname -s):$(uname -m)" in
@@ -43,8 +37,4 @@ chmod 755 "$BIN/kvante" "$BIN/wave" "$BIN/infer"
 for f in "$HOME/.profile" "$HOME/.bashrc" "$HOME/.zshrc"; do
   grep -Fqs 'export PATH="$HOME/.local/bin:$PATH"' "$f" || printf '\nexport PATH="$HOME/.local/bin:$PATH"\n' >> "$f"
 done
-if [ "$#" -eq 0 ]; then
-  "$BIN/kvante" - "$D/sample.kv"
-  exec "$BIN/infer" - "$D/sample.kv"
-fi
-exec "$BIN/kvante" "$@"
+exit 0
