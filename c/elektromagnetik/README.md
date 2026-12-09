@@ -36,8 +36,28 @@ From repository root, Python 3 standard library only for the test host:
 
 Linux x86-64 AVX2 local execution: 256 native tiles, one periodic-grid
 tik preserving both discrete divergence invariants, and plane-wave
-polarization/sign checks passed. Windows host included but not yet tested.
+polarization/sign checks passed. Windows x64 verification confirmed by the user's terminal: all three test groups passed.
 This is a single-step verification, not a full convergence or stability study.
 No new CLI opcode has been wired into the shipped Kvante executable.
 The C interface has not been compiled; the raw kernel was tested directly.
 The original Kvante C header and engine are unchanged.
+
+## Pheel · native elapsed time
+
+Development benchmark: `python3 c/elektromagnetik/bench.py` on Linux x86-64.
+The test host prepares contexts and measures one call around a hand-encoded native batch. No per-tile Python call, allocation, printing, or neighbor construction in the measured interval.
+
+AMD EPYC 9V74, 15 samples per case, medians:
+- One repeated resident tile (100,000 native calls): 8.23 ns/tile.
+- 17,496 distinct prepared tiles: 215,629 ns/batch, 12.32 ns/tile.
+
+A full 36^3 grid has 46,656 sites and six updated components: 279,936 values, 17,496 logical 1024-bit tiles. The batch is a workload-sized JAM arithmetic proxy, not a full electromagnetic tik. It omits neighbor gathering, boundary handling, H-to-E dependencies, and state/event publication.
+
+Engineering targets, not verified on the user's CPU:
+- resident tile: 10–30 ns
+- prepared arithmetic batch: 0.2–0.5 ms
+- complete native grid tik: 0.5–2 ms (500–2,000 tiks/s); optimize toward 0.3 ms.
+
+## Kvante / Infer boundary
+
+Desired architecture: Kvante emits the native JAM formation; Infer advances the Matriks on a requested tik. Finite SIMD batches, no polling clock or Python in the intended runtime path. Physical CPUs still use hardware clocks. The existing shipped CLI has no JAM opcode or grid scheduler; do not run the legacy file route expecting a JAM computation. Integration requires a validated live context, native neighbor scheduling, an extended opcode/command route and new verified Windows/Linux binaries. No such integration is claimed by this benchmark.
