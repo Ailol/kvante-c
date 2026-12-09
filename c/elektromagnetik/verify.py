@@ -15,12 +15,14 @@ Ctx = P * 7
 HEX = Path(__file__).with_name('jam.hex')
 
 
-def native():
+def native(code=None, context=Ctx):
     if platform.machine().lower() not in ('amd64', 'x86_64') or C.sizeof(P) != 8:
         raise SystemExit('x86-64 required')
-    code = bytes.fromhex(HEX.read_text())
-    if hashlib.sha256(code).hexdigest() != '12a5c0c9e85771881bf649ba8b4e79d146f40032990a38f6a0ff151df6db2476':
-        raise SystemExit('unexpected JAM opcode bytes')
+    if code is None:
+        code = bytes.fromhex(HEX.read_text())
+    allowed = {Ctx: '12a5c0c9e85771881bf649ba8b4e79d146f40032990a38f6a0ff151df6db2476', P*6: '1cb8825982bcfb934680e7dc09e8ebbfbc32911e80451f90ea71c04af8c9a59e'}
+    if hashlib.sha256(code).hexdigest() != allowed.get(context):
+        raise SystemExit('unexpected native opcode bytes')
     if os.name == 'nt':
         k = C.WinDLL('kernel32', use_last_error=True)
         k.IsProcessorFeaturePresent.argtypes = [C.c_ulong]
@@ -44,7 +46,7 @@ def native():
         if not k.VirtualProtect(addr, len(code), 0x20, C.byref(old)) or not k.FlushInstructionCache(k.GetCurrentProcess(), addr, len(code)):
             k.VirtualFree(addr, 0, 0x8000)
             raise C.WinError(C.get_last_error())
-        return C.CFUNCTYPE(None, C.POINTER(Ctx))(addr), lambda: k.VirtualFree(addr, 0, 0x8000)
+        return C.CFUNCTYPE(None, C.POINTER(context))(addr), lambda: k.VirtualFree(addr, 0, 0x8000)
     if platform.system() != 'Linux' or 'avx2' not in Path('/proc/cpuinfo').read_text().split():
         raise SystemExit('Linux x86-64 AVX2 or Windows x64 AVX2 required')
     code = bytes.fromhex('48 89 F9') + code
@@ -57,7 +59,7 @@ def native():
     if libc.mprotect(addr, len(code), mmap.PROT_READ | mmap.PROT_EXEC):
         mem.close()
         raise OSError(C.get_errno(), 'mprotect')
-    return C.CFUNCTYPE(None, C.POINTER(Ctx))(addr), mem.close
+    return C.CFUNCTYPE(None, C.POINTER(context))(addr), mem.close
 
 
 def vector(values):

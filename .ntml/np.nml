@@ -1,0 +1,5 @@
+<component id="np" bits="1">
+  <jamflip gate="supercell"/>
+  <reception source="known"/>
+  <angle source="jam"/>
+</component>

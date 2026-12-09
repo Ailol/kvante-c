@@ -33,6 +33,14 @@ kvante - sample.kv
 infer ~ sample.kv
 ```
 
+## Fabrik · sense
+
+```sh
+infer
+```
+
+[ntml · np · tik](c/fb/README.md) · development canvas (Python 3 + local browser).
+
 
 
 <br />

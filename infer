@@ -1,4 +1,8 @@
 #!/bin/sh
+if [ "$#" -eq 0 ]; then
+  D="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
+  exec python3 "$D/fabrik/c/fb/canvas.py" --engine "$D/kvante"
+fi
 case "${1-}" in
   -|'~') shift;;
   *) [ "$#" -ge 1 ] && [ -n "${HOME-}" ] && [ "$1" = "$HOME" ] || exit 2; shift;;
