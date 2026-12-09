@@ -12,6 +12,9 @@ Kvante is an x86-64 native execution substrate with a preserved C vector core, a
 
 **Release track:** the native Combinit / Elektrikal upgrade lives on [`gp/phile`](https://github.com/Ailol/kvante-c/tree/gp/phile). The commands below use that branch. This `main` branch retains the original implementation; its executable artifacts have not been replaced.
 
+![Native host formation](docs/svg/hosts.svg)
+
+
 ## Install
 
 **Requirements:** Windows x64 or Linux x86-64; AVX2 and OS AVX-state support for the sample and SIMD operations. No compiler or libc is needed at runtime. Git is needed to clone; the Windows installer uses the OS's certutil and PowerShell. macOS/BSD/ARM binaries are not included.
@@ -47,8 +50,6 @@ $env:Path = "$env:USERPROFILE\.local\bin;$env:Path"
 ```sh
 export PATH="$HOME/.local/bin:$PATH"
 ```
-
-![Native host formation](docs/svg/hosts.svg)
 
 ## Run · two commands
 
