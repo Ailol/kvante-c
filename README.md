@@ -5,7 +5,6 @@
 <br/>
 <br/>
 
-</div>
 
 <img width="300" height="115" alt="download" src="https://github.com/user-attachments/assets/c7d22100-81b3-4a90-9152-18dd40ada3ff" />
 </div>
