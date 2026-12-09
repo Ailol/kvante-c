@@ -1,7 +1,8 @@
-__asm__(".text\n.p2align 4\n.global KvSuperphase\nKvSuperphase:\n.incbin \"superphase/superphase.op\"\n.global KvSuperphaseEnd\nKvSuperphaseEnd:\n");
+#include "../superphase.h"
+__asm__(".text\n.p2align 4\n.global KvSuperphase\nKvSuperphase:\n.incbin \"" KV_SUPERPHASE_NATIVE "\"\n.global KvSuperphaseEnd\nKvSuperphaseEnd:\n");
 extern unsigned char KvSuperphase[],KvSuperphaseEnd[];
 typedef unsigned (__attribute__((ms_abi)) *PhaseKernel)(void *);
-#define PHASE_SITES (36u*36u*36u)
+#define PHASE_SITES KV_SUPERPHASE_SITES
 #define PHASE_BANKS ((PHASE_SITES+511u)/512u)
 #define PHASE_BYTES (PHASE_BANKS*512u)
 static union { Size kore[PHASE_BANKS][64]; unsigned char byte[PHASE_BYTES]; } phase_retained;
