@@ -1,13 +1,12 @@
 <div align="center">
-<img width="1831" height="859" alt="Neon Nano Scale Interface (1)" src="https://github.com/user-attachments/assets/0da5f774-10a9-4e43-a2d4-944a9094a938" />
+<img width="85%" alt="Neon Nano Scale Interface (1)" src="https://github.com/user-attachments/assets/0da5f774-10a9-4e43-a2d4-944a9094a938" />
 
 
 
 <br/>
 <br/>
 
-<img width="2172" height="724" alt="Nano Supercell Logic Schematic (1)" src="https://github.com/user-attachments/assets/6c3c6e21-c7ac-4f9a-bbd5-e9897290f382" />
-
+</div>
 ## Start
 
 ```sh
@@ -42,6 +41,7 @@ infer ~ sample.kv
 <br />
 <br />
 
+<div align="center">
 # 1 c to rule them all
 
 <img width="904" height="476" alt="image" src="https://github.com/user-attachments/assets/2ca31b64-065d-4018-a8d7-f566c89f280d" />
