@@ -1,2 +1,2 @@
 #!/bin/sh
-exec sh "$(dirname "$0")/install.bat" "$@"
+exec sh "$(dirname "$0")/nano-pulse.bat" "$@"
