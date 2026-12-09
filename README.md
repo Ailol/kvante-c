@@ -6,6 +6,15 @@
 ##  the elektrikal kompiler 
 **Native opcode formation · file execution · semantic inference**
 
+**Version · и** — `kvante` & `wave`.
+
+| Formation | Version | Responsibility |
+| --- | :---: | --- |
+| `kvante -` | **и** | File execution |
+| `wave ~` | **и** | Semantic inference |
+
+`и` (Cyrillic U+0438) is the shared version designation for both commands, not a command-line argument.
+
 ```text
 [= · ~ · ≡ · ∿]
 ```
