@@ -4,9 +4,9 @@
 #define KV_POSIX 1
 #endif
 
-typedef uint64_t Kv1024 __attribute__((vector_size(128)));
+typedef uint64_t Kv1024 __attribute__((vector_size(128), may_alias));
 typedef Kv1024 ***KvHot3, *****KvCell5, *******KvDark7;
-typedef union __attribute__((aligned(128))) KvVektorNode { Kv1024 v; uint64_t w[16]; KvHot3 h; KvCell5 c; KvDark7 d; union KvVektorNode *n; } KvVektor;
+typedef struct __attribute__((aligned(128))) KvVektorNode { union { Kv1024 v; uint64_t w[16]; KvHot3 h; KvCell5 c; KvDark7 d; }; struct KvVektorNode *n; } KvVektor;
 #define KVI static inline __attribute__((always_inline))
 #define KV_EXPORT __attribute__((visibility("default")))
 
@@ -32,9 +32,9 @@ KV_EXPORT KVI Kv1024 DtermNitUnion1024(KvHot3 a, KvHot3 b, KvHot3 c) { return (D
 /* [carry-lane · phold^2 · kvc · POSIX opcode writer] */
 KV_EXPORT KVI void DtermCarryWalk1024(KvVektor *p, uint8_t n, uint64_t c) { walk: if (!p) return; for (uint64_t *l = p->w; l < p->w + 16; ++l) { uint64_t pv = *l; *l = __builtin_rotateleft64(pv, n) ^ c; c = ((*l ^ pv) & c) ? ((*l ^ pv) & c) : (*l >> 63); } p = p->n; goto walk; }
 KV_EXPORT KVI Kv1024 DtermPhold2Stream1024(const Kv1024 *p, const Kv1024 *e, Kv1024 a, Kv1024 m) { s: if (p == e) return a; Kv1024 w = *p++; a ^= (w ^ __builtin_shufflevector(w, w, 1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,0)) & m; goto s; }
-KV_EXPORT KVI size_t DtermKvcEmitDual(uint8_t *nat, uint8_t *wat, uint8_t op) { if (op == KvOpRol) { *nat++=0x48; *nat++=0xD3; *nat++=0x07; *wat++=0x89; return 3; } if (op == KvOpRor) { *nat++=0x48; *nat++=0xD3; *nat++=0x0F; *wat++=0x8A; return 3; } if (op == KvOpDelta || op == KvOpFbit) { *wat++=0xFD; *wat++=0x51; *wat++=0xFD; *wat++=0x4E; return 4; } if (op == KvOpNit) { *wat++=0xFD; *wat++=0x50; *wat++=0xFD; *wat++=0x4E; return 4; } *nat++=0xC3; *wat++=0x0B; return 1; }
+KV_EXPORT KVI uint16_t DtermKvcEmitDual(uint8_t *nat, uint8_t *wat, uint8_t op) { if (op == KvOpRol) { *nat++=0x48; *nat++=0xD3; *nat++=0x07; *wat++=0x89; return 0x0103; } if (op == KvOpRor) { *nat++=0x48; *nat++=0xD3; *nat++=0x0F; *wat++=0x8A; return 0x0103; } if (op == KvOpDelta || op == KvOpFbit) { *nat++=0xC5; *nat++=0xF5; *nat++=0xEF; *nat++=0xC2; *nat++=0xC5; *nat++=0xFD; *nat++=0xDB; *nat++=0xC3; *wat++=0xFD; *wat++=0x51; *wat++=0xFD; *wat++=0x4E; return 0x0408; } if (op == KvOpNit) { *nat++=0xC5; *nat++=0xF5; *nat++=0xEB; *nat++=0xC2; *nat++=0xC5; *nat++=0xFD; *nat++=0xDB; *nat++=0xC3; *wat++=0xFD; *wat++=0x50; *wat++=0xFD; *wat++=0x4E; return 0x0408; } *nat++=0xC3; *wat++=0x0B; return 0x0101; }
 #ifdef KV_POSIX
-KVI ssize_t DtermPosixWriteOp1024(int fd, uint8_t op, KvVektor *b, Kv1024 m) { ssize_t r = read(fd, &b->v, 128); if (r == 128) { uint8_t nat[8], wat[8]; size_t n = DtermKvcEmitDual(nat, wat, op); b->v = DtermPhold2Stream1024(&b->v, &b->v + 1, b->v, m); write(fd, nat, n); return write(fd, &b->v, 128); } return r; }
+KVI ssize_t DtermPosixWriteOp1024(int fd, uint8_t op, KvVektor *b, Kv1024 m) { ssize_t r = read(fd, &b->v, 128); if (r == 128) { uint8_t nat[16], wat[16]; uint16_t sz = DtermKvcEmitDual(nat, wat, op); b->v = DtermPhold2Stream1024(&b->v, &b->v + 1, b->v, m); if (write(fd, nat, sz & 0xFF) < 0) return -1; return write(fd, &b->v, 128); } return r; }
 #endif
 
 /* [Opcode Dispatcher + Python-like Sugar] Executes opcode stream directly on *** handles */
