@@ -67,8 +67,7 @@ infer
 
 ![Signal · Elektrikal · Quant · Pheel · Tiks](docs/svg/formation.svg)
 
-
-<img width="30%" alt="Neon NANO DIVISION Emblem" src="https://github.com/user-attachments/assets/79d883e3-c410-4d0b-8511-64b078fc2ed3" />
+<img width="814" height="389" alt="image" src="https://github.com/user-attachments/assets/37c5ee17-5846-4821-8dcd-0a1a112651e7" />
 
 **Respect the scales.**
 </div>
