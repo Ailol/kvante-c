@@ -6,12 +6,6 @@
 
 ```text
 [= · ~ · ≡ · ∿]
-
-Signal
-    Elektrikal
-        Quant
-            Pheel
-                Tiks
 ```
 
 ![Formation — Signal, Elektrikal, Quant, Pheel and Tiks](docs/svg/formation.svg)
