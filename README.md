@@ -43,7 +43,8 @@ infer ~ sample.kv
 <br />
 
 <div align="center">
-# 1 c to rule them all
+ 
+## 1 c function to rule them all
 
 <img width="904" height="476" alt="image" src="https://github.com/user-attachments/assets/2ca31b64-065d-4018-a8d7-f566c89f280d" />
 
