@@ -153,7 +153,18 @@ static int semantic(const Char *src,const Char *ctxfile) {
     for (unsigned i=0;i<10;++i) if (blocks[i]) unmap_code(blocks[i],lengths[i]);
     return rc?rc:print_vector(signal.a);
 }
+#define KV_TIK_STREAM_OPCODE_ONLY
+#include "../tiks/stream.h"
+#undef KV_TIK_STREAM_OPCODE_ONLY
+__asm__(".text\n.p2align 4\n.global KvTikStream\nKvTikStream:\n.incbin \"" KV_TIK_STREAM_NATIVE "\"\n.global KvTikStreamEnd\nKvTikStreamEnd:\n");
+extern unsigned char KvTikStream[],KvTikStreamEnd[];
 static int emit_op(const Char *op,const Char *out) {
+    if(eq(op,KV_TIK_STREAM_TOKEN)||eq(op,KV_TIK_STREAM_TOKEN_LOWER)){
+        Size n=(Size)KvTikStreamEnd-(Size)KvTikStream;
+        if(n>sizeof code)return 3;
+        for(Size i=0;i<n;i++)code[i]=KvTikStream[i];
+        return save(out,n);
+    }
     if(eq(op,KV_SUPERPHASE_TOKEN)||eq(op,KV_SUPERPHASE_TOKEN_LOWER)){unsigned n=superphase_emit();return n?save(out,n):3;}
     if(eq(op,KV_SUPERCELL_TOKEN)||eq(op,KV_SUPERCELL_TOKEN_LOWER)){unsigned n=timd_emit();return n?save(out,n):3;}
     if (op[0]!='0'||op[1]<'0'||op[1]>'9'||op[2]) return 2;
