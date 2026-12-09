@@ -29,6 +29,17 @@ kvante - sample.kv
 infer ~ sample.kv
 ```
 
+
+
+<br />
+
+<br />
+
+<br />
+<br />
+
+# Light schematics
+
 ![Mikro startup](docs/svg/hosts.svg)
 
 **Elektrikal · и** · native opcodes · x86-64 · AVX2
