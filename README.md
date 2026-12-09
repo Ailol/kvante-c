@@ -1,4 +1,5 @@
-# Kvante Nano · Combinit
+# Kvante Nano 
+#### No fabricated speed multipliers. Actual execution. Measurable results.
 
 **Native opcode formation · file execution · semantic inference**
 
