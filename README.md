@@ -17,22 +17,20 @@
 | `kvante -` | File execution |
 | `infer ~` | Semantic inference |
 
+## Clone
+
+```sh
+git clone -b gp/phile https://github.com/Ailol/kvante-c.git
+```
+
+Windows x64 / Linux x86-64 · no runtime compiler. Main retains the original binaries.
+
 ## Start [≡]
 
-Windows x64 / Linux x86-64 · no runtime compiler. [Native release: gp/phile](https://github.com/Ailol/kvante-c/tree/gp/phile); main retains the original binaries.
-
-**Windows**
-```powershell
-git clone -b gp/phile https://github.com/Ailol/kvante-c.git; cd kvante-c
-```
+From the `kvante-c` checkout:
 
 ```powershell
 .\nano-pulse.bat
-```
-
-**Linux**
-```sh
-git clone -b gp/phile https://github.com/Ailol/kvante-c.git && cd kvante-c
 ```
 
 ```sh
