@@ -8,6 +8,8 @@ import xml.etree.ElementTree as ET
 from fb import ALL, CELLS, Ctx, NP, SIDE, SIZE, delta, jamflip, native, pixels
 
 ROOT = Path(__file__).resolve().parents[2]
+if not (ROOT / '.ntml').is_dir():
+    ROOT = ROOT.parent
 
 
 def formation():

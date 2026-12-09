@@ -11,8 +11,8 @@ set "FB=%BIN%\fabrik"
 if not exist "%FB%\c\fb" mkdir "%FB%\c\fb" || exit /b 1
 if not exist "%FB%\c\elektromagnetik" mkdir "%FB%\c\elektromagnetik" || exit /b 1
 if not exist "%FB%\.ntml" mkdir "%FB%\.ntml" || exit /b 1
-for %%F in (fb.py canvas.py) do copy /Y "%D%c\fb\%%F" "%FB%\c\fb\%%F" >nul || exit /b 1
-for %%F in (verify.py projection.py jam.hex) do copy /Y "%D%c\elektromagnetik\%%F" "%FB%\c\elektromagnetik\%%F" >nul || exit /b 1
+for %%F in (fb.py canvas.py) do copy /Y "%D%legacy\c\fb\%%F" "%FB%\c\fb\%%F" >nul || exit /b 1
+for %%F in (verify.py projection.py jam.hex) do copy /Y "%D%legacy\c\elektromagnetik\%%F" "%FB%\c\elektromagnetik\%%F" >nul || exit /b 1
 for %%F in (np.nml fabrik.ntml) do copy /Y "%D%.ntml\%%F" "%FB%\.ntml\%%F" >nul || exit /b 1
 powershell -NoProfile -Command "$b=$env:BIN;$p=[Environment]::GetEnvironmentVariable('Path','User');if(($p -split ';') -notcontains $b){[Environment]::SetEnvironmentVariable('Path',($p+';'+$b).Trim(';'),'User')}" || exit /b 1
 exit /b 0
@@ -30,8 +30,8 @@ cp "$BIN/kvante" "$BIN/wave"
 cp "$D/infer" "$BIN/infer"
 FB="$BIN/fabrik"
 mkdir -p "$FB/c/fb" "$FB/c/elektromagnetik" "$FB/.ntml"
-cp "$D/c/fb/fb.py" "$D/c/fb/canvas.py" "$FB/c/fb/"
-cp "$D/c/elektromagnetik/verify.py" "$D/c/elektromagnetik/projection.py" "$D/c/elektromagnetik/jam.hex" "$FB/c/elektromagnetik/"
+cp "$D/legacy/c/fb/fb.py" "$D/legacy/c/fb/canvas.py" "$FB/c/fb/"
+cp "$D/legacy/c/elektromagnetik/verify.py" "$D/legacy/c/elektromagnetik/projection.py" "$D/legacy/c/elektromagnetik/jam.hex" "$FB/c/elektromagnetik/"
 cp "$D/.ntml/np.nml" "$D/.ntml/fabrik.ntml" "$FB/.ntml/"
 chmod 755 "$BIN/kvante" "$BIN/wave" "$BIN/infer"
 for f in "$HOME/.profile" "$HOME/.bashrc" "$HOME/.zshrc"; do

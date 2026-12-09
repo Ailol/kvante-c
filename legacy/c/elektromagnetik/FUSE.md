@@ -60,7 +60,7 @@ traffic or a single physical SIMD register.
 
 From repository root with Python 3 and NumPy:
 
-    python c/elektromagnetik/korrekt.py
+    python legacy/c/elektromagnetik/korrekt.py
 
 Linux x86-64 AVX2, AMD EPYC 9V74, NumPy 2.3.5: two complete fields
 (663552 complex score comparisons), random and constant inputs, varying

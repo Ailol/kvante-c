@@ -26,13 +26,13 @@ Equivalent to `(w & ~f) | (v & f)`. The decorative README schematic is not a net
 After Nano Pulse installation, from the repository root:
 
 ```sh
-python c/example/field.py --verify
+python legacy/c/example/field.py --verify
 ```
 
-Linux: use `python3` if needed. Python 3 is only the optional example host for context serialization, native invocation and verification; no GCC, Clang or C compilation is used. On Linux an uninstalled checkout can use `python3 c/example/field.py --engine ./kvante --verify`.
+Linux: use `python3` if needed. Python 3 is only the optional example host for context serialization, native invocation and verification; no GCC, Clang or C compilation is used. On Linux an uninstalled checkout can use `python3 legacy/c/example/field.py --engine ./kvante --verify`.
 
 ```sh
-python c/example/field.py AAAAAAAAAAAAAAAA 5555555555555555 0F0F0F0F0F0F0F0F
+python legacy/c/example/field.py AAAAAAAAAAAAAAAA 5555555555555555 0F0F0F0F0F0F0F0F
 ```
 
 Expected in every lane: event `0F0F0F0F0F0F0F0F` · result `A5A5A5A5A5A5A5A5`.

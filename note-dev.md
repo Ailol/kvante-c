@@ -1,5 +1,5 @@
 ```yaml
-katm: "kvante watm"
+katm: "tik"
 timd: "tensik interaktional mol decayer"
 timt: "transition"
 supercell: "inferrence"

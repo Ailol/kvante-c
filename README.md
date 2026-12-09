@@ -45,7 +45,7 @@ infer ~ sample.kv
 infer
 ```
 
-[ntml · np · tik](c/fb/README.md) · completion-driven desktop canvas (Python 3 + Tk).
+[Legacy Fabrik fallback](legacy/c/fb/README.md) · previous desktop canvas (Python 3 + Tk). Not the Kvante-C foundation.
 
 
 
@@ -58,12 +58,12 @@ infer
 
 <div align="center">
  
-## 1 c function to rule them all
+## Supercell [Σ · ≡]
 
 <img width="65%" alt="image" src="https://github.com/user-attachments/assets/2ca31b64-065d-4018-a8d7-f566c89f280d" />
 
 
-**Elektrikal · и** · native opcodes · x86-64 · AVX2
+**Elektrikal · и** · native Kvante opcodes · TIMD · Superphase
 
 ![Signal · Elektrikal · Quant · Pheel · Tiks](docs/svg/formation.svg)
 

@@ -52,3 +52,6 @@ Model composition target: trained weight payload at most 1% of the complete
 serialized model representation (weights, executable structure, retained
 state, metadata and other required model data). This is a design hypothesis,
 not a measured result; report actual sizes and independent quality tests.
+
+KATM ≡ tik. The root c/ reference tree has moved to legacy/c/.
+The existing opcode runner and compiler are reused, not replaced.

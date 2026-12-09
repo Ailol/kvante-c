@@ -38,13 +38,13 @@ No new native CLI opcode or hardware screen driver is claimed.
 
 Verify from checkout:
 
-    python c/fb/fb.py
-    python c/fb/canvas.py --verify
-    python c/fb/canvas.py --verify-desktop
+    python legacy/c/fb/fb.py
+    python legacy/c/fb/canvas.py --verify
+    python legacy/c/fb/canvas.py --verify-desktop
 
 For ordinary RGB24 PPM output:
 
-    python c/fb/fb.py --out fabrik.ppm
+    python legacy/c/fb/fb.py --out fabrik.ppm
 
 Linux x86-64, shipped kvante ELF blob 14f22868de3a2c74babf9caf68b6b98bc7cf050a:
 324 native JAMFLIP tiles, 1296 RGB cells, single-np isolation, inverse,

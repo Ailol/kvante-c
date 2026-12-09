@@ -32,7 +32,7 @@ The numerical tik is dimensionless in this test, not measured CPU time.
 
 From repository root, Python 3 standard library only for the test host:
 
-    python c/elektromagnetik/verify.py
+    python legacy/c/elektromagnetik/verify.py
 
 Linux x86-64 AVX2 local execution: 256 native tiles, one periodic-grid
 tik preserving both discrete divergence invariants, and plane-wave
@@ -44,7 +44,7 @@ The original Kvante C header and engine are unchanged.
 
 ## Pheel · native elapsed time
 
-Development benchmark: `python3 c/elektromagnetik/bench.py` on Linux x86-64.
+Development benchmark: `python3 legacy/c/elektromagnetik/bench.py` on Linux x86-64.
 The test host prepares contexts and measures one call around a hand-encoded native batch. No per-tile Python call, allocation, printing, or neighbor construction in the measured interval.
 
 AMD EPYC 9V74, 15 samples per case, medians:
@@ -132,7 +132,7 @@ Both results are distinct from the input storage. These pairs can represent
 2D coordinates or complex signal components. They are not yet a pixel/color
 format or a screen mapping.
 
-    python c/elektromagnetik/projection.py
+    python legacy/c/elektromagnetik/projection.py
 
 Linux native verification: 260/260 projection tiles (256 random per-lane
 angle tiles, four cardinal rotations), and all 46,656 sites of the 36^3
