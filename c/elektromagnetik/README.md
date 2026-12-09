@@ -83,3 +83,27 @@ The first forms the kernel; the second would advance the complete register by
 one tik. Existing CLI accepts only numeric emitter IDs and the original
 semantic stream; these commands must not be advertised as working until the
 native extension is installed and verified.
+
+## Makro · persistent screen formation [≡]
+
+Makro is the persistent visible state, continuously eligible for event-driven
+updates. Mikro JAM combines the numerical signals. Nano realizes the SIMD
+operations. Infer resolves pending dependencies and commits one coherent
+register transition per logical tik, across both plane orientations.
+
+No application-level frame loop is part of this contract. Input changes and
+explicit time-advance events request inference; unchanged presentation regions
+need not be redrawn. Evolving electromagnetic fields still require successive
+numerical updates, and their dependency closure may include the entire grid.
+Use complete H/E stage boundaries before publishing the new state. A logical
+register commit is not a guarantee of simultaneous electrical switching.
+
+A display projection can consume the latest coherent state independently.
+Physical display controllers retain their own scanout/refresh constraints;
+the numerical lattice is not itself a pixel framebuffer. A screen mapping
+and event scheduler remain to be implemented. No rendered FPS equivalence,
+clockless hardware, or continuous physical output is claimed.
+
+The 0.3 ms engineering target describes a complete numerical register
+transition, not display refresh. Kvante and Infer remain the intended native
+entry points, without a new runtime or an application redraw loop.
