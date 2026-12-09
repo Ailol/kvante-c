@@ -1,2 +1,5 @@
-# kvante-c
-The super C, gp'tia - gem'n'i and mr 4.6  + me :)))
+# Kvante Nano (`[= · ~ · ≡ · ∿]`)
+- `kvante.h` (21 lines, `-nostdinc` clean 1024/2048/4096b SIMD + `***`/`*****`/`*******` + `1080°` bop + `~` wave interference `DtermWave1024` / `KvOpWave=0x09`)
+- `kvante` (222-byte zero-GCC x86-64 ELF64 opcode runner)
+- `install.sh` (3-line universal terminal installer: `./install.sh`)
+- `sample.kv` (4-byte opcode payload: `KvOpRol`, `KvOpWave`, `KvOpDelta`, `KvOpEnd`)
