@@ -107,3 +107,37 @@ clockless hardware, or continuous physical output is claimed.
 The 0.3 ms engineering target describes a complete numerical register
 transition, not display refresh. Kvante and Infer remain the intended native
 entry points, without a new runtime or an application redraw loop.
+
+## Piksel · JAM angle [~]
+
+    retained [≡] = (x,y)
+    manipulate [~] = theta
+    projection [=] = (cos(theta)*x - sin(theta)*y,
+                      cos(theta)*y + sin(theta)*x)
+
+The retained source is immutable for the duration of projection. Coefficients
+c and s are per-lane binary64 cos(theta) and sin(theta); callers supply them.
+Angle changes do not rewrite source data. Infer derives a new projection
+directly from the retained source, rather than rotating the previous visible
+result. This prevents cumulative projection drift. With unit rotation
+coefficients, the mathematical norm is preserved; floating-point inverse
+recovery is approximate. Exact restoration is obtained from the retained
+source, not by claiming lossless rasterization.
+
+[projection.h](projection.h) supplies the Hot3/Dark7 C contract for the
+pair of transformed fields. The executable development test reuses four
+calls to the existing 86-byte JAM kernel per tile (two products and two
+accumulations), without introducing a new compiler, runtime or opcode.
+Both results are distinct from the input storage. These pairs can represent
+2D coordinates or complex signal components. They are not yet a pixel/color
+format or a screen mapping.
+
+    python c/elektromagnetik/projection.py
+
+Linux native verification: 260/260 projection tiles (256 random per-lane
+angle tiles, four cardinal rotations), and all 46,656 sites of the 36^3
+register passed. Checks: scalar rotation agreement, norm, inverse tolerance
+2e-12 relative/absolute, byte-for-byte input retention, deterministic
+reprojection. No measured projection throughput or native CLI integration
+claimed. Python remains development verification only. The C header has
+not been compiled and Windows projection verification is outstanding.
