@@ -1,7 +1,6 @@
 <div align="center">
 <img width="1831" height="859" alt="Neon Nano Scale Interface (1)" src="https://github.com/user-attachments/assets/0da5f774-10a9-4e43-a2d4-944a9094a938" />
 
-</div>
 
 
 <br/>
@@ -81,3 +80,4 @@ Linux regression requires Python 3. File execution retains its legacy mapping; i
 
 <img width="30%" alt="Neon NANO DIVISION Emblem" src="https://github.com/user-attachments/assets/79d883e3-c410-4d0b-8511-64b078fc2ed3" />
 
+</div>
