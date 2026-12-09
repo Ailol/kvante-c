@@ -1,18 +1,30 @@
 : << 'CMDBLOCK'
 @echo off
+setlocal DisableDelayedExpansion
 set "D=%~dp0"
 set "BIN=%USERPROFILE%\.local\bin"
-if not exist "%BIN%" mkdir "%BIN%"
-certutil -f -decodehex "%D%install.hex" "%BIN%\kvante.exe" >nul
-powershell -NoProfile -Command "$p=[Environment]::GetEnvironmentVariable('Path','User');if($p -notlike '*%BIN%*'){[Environment]::SetEnvironmentVariable('Path',($p+';%BIN%').Trim(';'),'User')}"
-if "%~1"=="" ("%BIN%\kvante.exe" "%D%showcase.c") else ("%BIN%\kvante.exe" "%~1")
-exit /b
+if not exist "%BIN%" mkdir "%BIN%" || exit /b 1
+certutil -f -decodehex "%D%install.hex" "%BIN%\kvante.exe" >nul || exit /b 1
+powershell -NoProfile -Command "$b=$env:BIN;$p=[Environment]::GetEnvironmentVariable('Path','User');if(($p -split ';') -notcontains $b){[Environment]::SetEnvironmentVariable('Path',($p+';'+$b).Trim(';'),'User')}" || exit /b 1
+if "%~1"=="" (
+  "%BIN%\kvante.exe" "%D%showcase.c"
+) else (
+  "%BIN%\kvante.exe" %*
+)
+exit /b %errorlevel%
 CMDBLOCK
-set -e
-D="$(cd "$(dirname "$0")" && pwd)"
-mkdir -p "$HOME/.local/bin"
-cp "$D/kvante" "$HOME/.local/bin/kvante" && chmod 755 "$HOME/.local/bin/kvante"
+set -eu
+case "$(uname -s):$(uname -m)" in
+  Linux:x86_64) ;;
+  *) printf '%s\n' 'Unsupported native target: Linux x86-64 or Windows x64 required.' >&2; exit 1;;
+esac
+D="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
+BIN="$HOME/.local/bin"
+mkdir -p "$BIN"
+cp "$D/kvante" "$BIN/kvante"
+chmod 755 "$BIN/kvante"
 for f in "$HOME/.profile" "$HOME/.bashrc" "$HOME/.zshrc"; do
-  grep -qs 'local/bin' "$f" 2>/dev/null || printf '\nexport PATH="$HOME/.local/bin:$PATH"\n' >> "$f"
+  grep -Fqs 'export PATH="$HOME/.local/bin:$PATH"' "$f" || printf '\nexport PATH="$HOME/.local/bin:$PATH"\n' >> "$f"
 done
-"$HOME/.local/bin/kvante" "${1:-$D/showcase.c}"
+if [ "$#" -eq 0 ]; then set -- "$D/showcase.c"; fi
+exec "$BIN/kvante" "$@"
