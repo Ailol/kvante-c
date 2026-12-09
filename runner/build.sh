@@ -9,6 +9,7 @@ clang --target=x86_64-pc-windows-msvc -Os -ffreestanding -fno-builtin -fno-stack
 lld-link /entry:entry /subsystem:console /nodefaultlib /timestamp:0 /out:"$T/kvante.exe" "$T/runner.obj" "$T/kernel32.lib"
 sh tests/test-phile.sh "$T/kvante"
 python3 tests/test-elektrikal.py "$T/kvante"
+sh tests/test-routes.sh "$T/kvante"
 cp "$T/kvante" kvante
 chmod 755 kvante
 python3 - "$T/kvante.exe" <<'PY'

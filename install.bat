@@ -5,6 +5,7 @@ set "D=%~dp0"
 set "BIN=%USERPROFILE%\.local\bin"
 if not exist "%BIN%" mkdir "%BIN%" || exit /b 1
 certutil -f -decodehex "%D%install.hex" "%BIN%\kvante.exe" >nul || exit /b 1
+copy /Y "%BIN%\kvante.exe" "%BIN%\wave.exe" >nul || exit /b 1
 powershell -NoProfile -Command "$b=$env:BIN;$p=[Environment]::GetEnvironmentVariable('Path','User');if(($p -split ';') -notcontains $b){[Environment]::SetEnvironmentVariable('Path',($p+';'+$b).Trim(';'),'User')}" || exit /b 1
 if "%~1"=="" (
   "%BIN%\kvante.exe" "%D%showcase.c"
@@ -22,7 +23,8 @@ D="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
 BIN="$HOME/.local/bin"
 mkdir -p "$BIN"
 cp "$D/kvante" "$BIN/kvante"
-chmod 755 "$BIN/kvante"
+cp "$BIN/kvante" "$BIN/wave"
+chmod 755 "$BIN/kvante" "$BIN/wave"
 for f in "$HOME/.profile" "$HOME/.bashrc" "$HOME/.zshrc"; do
   grep -Fqs 'export PATH="$HOME/.local/bin:$PATH"' "$f" || printf '\nexport PATH="$HOME/.local/bin:$PATH"\n' >> "$f"
 done

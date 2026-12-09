@@ -178,14 +178,26 @@ static int convert_tiks(const Char *scale,const Char *arg) {
     text[len++]=' '; text[len++]=factor==100?'n':'p'; text[len++]='s'; text[len++]='\n';
     return write_stdout(text,len);
 }
+static const Char sample_path[]={'s','a','m','p','l','e','.','k','v',0};
 static int cli(Size argc,Char **argv) {
+    if (argc>=2&&eq(argv[1],"~")) {
+        if (argc==2) return semantic(sample_path,0);
+        if (argc==3||argc==4) return semantic(argv[2],argc==4?argv[3]:0);
+        return 2;
+    }
     if ((argc==3||argc==4)&&eq(argv[1],"--elektrikal")) return semantic(argv[2],argc==4?argv[3]:0);
     if (argc==4&&eq(argv[1],"--tiks")) return convert_tiks(argv[2],argv[3]);
     if (argc==4&&eq(argv[1],"--emit")) return emit_op(argv[2],argv[3]);
     const Char *src,*out=0;
-    if (argc==2) src=argv[1];
-    else if (argc==4 && eq(argv[1],"-o") && phile(argv[2])) { out=argv[2]; src=argv[3]; }
-    else return 2;
+    if (argc>=2&&eq(argv[1],"-")) {
+        if (argc==2) src=sample_path;
+        else { ++argv; --argc; src=0; }
+    } else src=0;
+    if (!src) {
+        if (argc==2) src=argv[1];
+        else if (argc==4 && eq(argv[1],"-o") && phile(argv[2])) { out=argv[2]; src=argv[3]; }
+        else return 2;
+    }
     if (out && phile(src)) return 2;
     long r=read_all(src); if (r<=0) return 3; Size n=(Size)r,k=0;
     if (phile(src)) {
@@ -202,10 +214,10 @@ static int cli(Size argc,Char **argv) {
 #ifdef _WIN32
 static Char args[32768];
 void entry(void) {
-    Char *s=GetCommandLineW(),*d=args,*argv[4]; Size n=0;
+    Char *s=GetCommandLineW(),*d=args,*argv[5]; Size n=0;
     while (*s) {
         while (*s==' '||*s=='\t') ++s; if (!*s) break;
-        if (n==4) ExitProcess(2); argv[n++]=d; int quote=0;
+        if (n==5) ExitProcess(2); argv[n++]=d; int quote=0;
         while (*s && (quote||(*s!=' '&&*s!='\t'))) {
             if (*s=='"') { quote=!quote; ++s; } else *d++=*s++;
         }
