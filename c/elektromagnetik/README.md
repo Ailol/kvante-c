@@ -61,3 +61,23 @@ Engineering targets, not verified on the user's CPU:
 ## Kvante / Infer boundary
 
 Desired architecture: Kvante emits the native JAM formation; Infer advances the Matriks on a requested tik. Finite SIMD batches, no polling clock or Python in the intended runtime path. Physical CPUs still use hardware clocks. The existing shipped CLI has no JAM opcode or grid scheduler; do not run the legacy file route expecting a JAM computation. Integration requires a validated live context, native neighbor scheduling, an extended opcode/command route and new verified Windows/Linux binaries. No such integration is claimed by this benchmark.
+
+## Tik · register [≡]
+
+One requested tik advances the entire Matriks register: all 36 stacked and
+36 standing plane views of the shared 36^3 lattice. They are not 72 independent
+time steps or duplicated fields. One magnetic update followed by one electric
+update forms a complete numerical tik. Publish the register only after both
+stages finish; intermediate SIMD tiles are not independent committed tiks.
+Use an old/new state boundary so that neighbors are read from the appropriate
+stage. No fixed CPU-cycle count is part of this contract.
+
+Proposed CLI (not implemented in the shipped binary):
+
+    kvante --emit jam jam.op
+    infer ~ matriks.kv
+
+The first forms the kernel; the second would advance the complete register by
+one tik. Existing CLI accepts only numeric emitter IDs and the original
+semantic stream; these commands must not be advertised as working until the
+native extension is installed and verified.
