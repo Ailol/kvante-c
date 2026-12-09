@@ -1,0 +1,39 @@
+quantum:
+  role: "the_darkness"
+  interakt: "supercell(darkness_field & phase)"
+  stabiliser: "settle_til_stable(darkness_amp, darkness_target, quantum_damp, epsilon, max_steps)"
+  darkness_floor: 0.0
+  numerical_baseline: 0.0
+quanta:
+  role: "the_numbers"
+  interakt: "supercell(coupling(charm & muon & pionic))"
+  stabiliser: "settle_til_stable(composite_gauss_faktor, quanta_target, quanta_damp, epsilon, max_steps)"
+  weights:
+    charm: 0.40
+    muon: 0.35
+    pionic: 0.25
+  candidate_score_floor: 0.65
+  max_gaussian_exponent: 16.0
+physics:
+  role: "interaction"
+  interakt: "supercell(interaction(fields & optics & matter))"
+  stabiliser: "settle_til_stable(interaction_state, interaction_target, physics_damp, epsilon, max_steps)"
+  c_m_s: 299792458
+  h_j_s: 6.62607015e-34
+  hc_ev_nm: 1239.841984
+pfysiczs:
+  role: "the_kvante_interakt"
+  interakt: "supercell(kvante_interakt(tik_prime & phibrezs))"
+  stabiliser: "settle_til_stable(kvante_state, interakt_target, pfysiczs_damp, epsilon, max_steps)"
+  time: "monotonic_tik"
+fysikk:
+  role: "t_vektors_recycled_safetensors"
+  interakt: "supercell(recycled_safetensors -> t_vektors)"
+  stabiliser: "settle_til_stable(t_vektor_state, recycled_tensor_target, fysikk_damp, epsilon, max_steps)"
+  vektor_source: "safetensors_recycled"
+  recycled_precision_mode: "tensor_to_vektor"
+settle:
+  epsilon: 1.0e-6
+  max_steps: 8
+  trigger: "admitted_pulse"
+  failure: "unresolved_no_commit"

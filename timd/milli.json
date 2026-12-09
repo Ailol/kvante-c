@@ -1,0 +1,51 @@
+{
+  "tik": {
+    "unit": "second",
+    "milli": 0.001,
+    "pulse_count": "separate"
+  },
+  "neon": {
+    "role": "whole_visible_presentation_spectrum",
+    "band_nm": [
+      380,
+      780
+    ],
+    "peak_nm": 555,
+    "triad": "53kgb",
+    "pikels": "nit(spectrum)",
+    "reference_radiant_exitance_w_m2": 1,
+    "geometry": "uniform one-sided Lambertian",
+    "km_lm_per_w": 683.002,
+    "unit_peak_nits": 217.4062888833014,
+    "lines": [
+      {
+        "wavelength_air_nm": 585.2488,
+        "energy_ev_approx": 2.1184870161203233,
+        "energy_j_approx": 3.3941903975692535e-19,
+        "omega_rad_per_tik_approx": 3218548363206986.5,
+        "V": 0.8134374813600005,
+        "nits_per_w_m2": 176.84642406105735
+      },
+      {
+        "wavelength_air_nm": 640.2248,
+        "energy_ev_approx": 1.9365728787763299,
+        "energy_j_approx": 3.1027318172443937e-19,
+        "omega_rad_per_tik_approx": 2942172135957328,
+        "V": 0.1732518428000003,
+        "nits_per_w_m2": 37.66604018534119
+      },
+      {
+        "wavelength_air_nm": 703.2413,
+        "energy_ev_approx": 1.7630392071682932,
+        "energy_j_approx": 2.824700223307318e-19,
+        "omega_rad_per_tik_approx": 2678528077501780.5,
+        "V": 0.0033011025961999945,
+        "nits_per_w_m2": 0.7176804646628722
+      }
+    ],
+    "photopic_source": "CIE 018:2019 https://doi.org/10.25039/CIE.DS.dktna2s3; table values via colour-science/colour lefs.py",
+    "line_source": "https://physics.nist.gov/PhysRefData/Handbook/Tables/neontable2.htm",
+    "method": "linear interpolation of adjacent V samples; energies and frequencies approximate using air wavelength as vacuum wavelength",
+    "safety": "visible-band membership is not exposure certification"
+  }
+}

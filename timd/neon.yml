@@ -1,0 +1,40 @@
+settings:
+  neon:
+    role: "whole_visible_presentation_spectrum"
+    milli: "milli.json"
+    exposure: "independent_validation"
+    interakt_to_phormulas:
+      phase_and_spectrum:
+        interakt: "supercell(coupling(phase & spectrum & partikles))"
+        feeds: [F01,F02,F03,F04,F05,F06,F07,F10,F16,F20]
+      optics_and_nit:
+        interakt: "supercell(projection(nit_spectrum & triad_53kgb))"
+        feeds: [F08,F09,F10,F11,F12,F13,F14,F15,F17,F18,F19,F28]
+      partikles_and_admission:
+        interakt: "supercell(coupling(phase & quanta))"
+        feeds: [F21,F22,F23,F24,F25,F26,F27,F29,F30]
+      pionic_carry_impulse:
+        interakt: "supercell(coupling(elektro_field & phase & carry))"
+        feeds: [F31,F32,F33,F34,F35,F36]
+      muonic_carry_dampen:
+        interakt: "supercell(coupling(damping & phase & quanta & carry))"
+        feeds: [F37,F38,F39,F40,F41]
+      charmionic_neon_fibre:
+        interakt: "supercell(coupling(neon_fibre & spectrum & phase))"
+        feeds: [F42,F43,F44,F45,F46]
+      quanta_and_korrekt_commit:
+        interakt: "supercell(coupling(charm & muon & pionic))"
+        feeds: [F47,F48,F49,F50]
+      human_decay_post_phormulas:
+        interakt: "supercell(tikker(human_interaction_decay))"
+        feeds: [F51]
+        defaults:
+          tau_human_tik: 0.35
+          min_active_threshold: 0.05
+      quantum_darkness_and_fysikk_vektors:
+        interakt: "supercell(recycled_safetensors -> t_vektors & darkness_field)"
+        feeds: [F01,F49,F50,F51]
+    private_settings:
+      source: "explicit_local_user_settings"
+      export: "deny_by_default"
+      infer_secrets: false
