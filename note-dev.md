@@ -6,4 +6,5 @@ supercell: "inferrence"
 phibrezs: "carry"
 supernit: "observation"
 korrekt: "invariant"
+trum: "trummel of jamming"
 ```

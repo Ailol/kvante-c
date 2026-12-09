@@ -186,6 +186,8 @@ static int convert_tiks(const Char *scale,const Char *arg) {
 }
 static const Char sample_path[]={'s','a','m','p','l','e','.','k','v',0};
 static int cli(Size argc,Char **argv) {
+    if (argc==2&&eq(argv[1],"trum")) return superphase_run();
+    if (argc>=3&&eq(argv[1],"~")&&eq(argv[2],"trum")) return argc==3?superphase_run():2;
     if (argc>=2&&eq(argv[1],"~")) {
         if (argc==2) return semantic(sample_path,0);
         if (argc==3||argc==4) return semantic(argv[2],argc==4?argv[3]:0);
