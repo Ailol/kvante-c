@@ -1,6 +1,6 @@
 <ntml id="fabrik" sense="tik">
   <canvas pixels="rgb24" standing="36" stacked="36">
     <np component="np.nml" count="256" retention="immutable"/>
-    <run glyph="▶" event="jamflip" scope="register"/>
+    <run glyph="▶" stop="■" event="jamflip" scope="register" next="complete"/>
   </canvas>
 </ntml>

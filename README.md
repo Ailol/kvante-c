@@ -39,7 +39,7 @@ infer ~ sample.kv
 infer
 ```
 
-[ntml · np · tik](c/fb/README.md) · development canvas (Python 3 + local browser).
+[ntml · np · tik](c/fb/README.md) · completion-driven desktop canvas (Python 3 + Tk).
 
 
 

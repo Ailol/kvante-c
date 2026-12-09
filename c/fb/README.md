@@ -21,32 +21,35 @@ Install Nano Pulse, then run these separately:
     infer ~
     infer
 
-Bare infer opens a local browser canvas with only a play control. Each click
-requests one tik, validates the event and publishes the whole register.
-The initial state and incoming signals are deterministic demonstration data.
-No polling, animation loop, JavaScript, camera, sensor or external network.
-The preview uses Python 3.9+ and the local browser as a temporary host;
-it binds only to 127.0.0.1 and checks the request origin and random path token.
-Same-origin referrer policy permits local form POSTs without sending the
-secret path to another origin. Null, missing and foreign origins are rejected.
-Ctrl+C in the terminal stops the host. Native arithmetic is the existing
-Kvante Delta and JAM bytecode. The application preview does reload its HTML
-after each event; a native persistent display scheduler is not implemented.
+Bare infer opens a desktop canvas with a single play/stop control. Press ▶
+to enable completion-driven inference, ■ or Escape to stop. Each tik
+validates its event and publishes its coherent register before requesting the
+next idle callback. No fixed interval, sleep, timer-driven production loop,
+HTML, HTTP, browser or JavaScript. The operating system and Tk still manage
+window events and display presentation. Exactly one pending inference callback
+at most; existing canvas items persist and only changed RGB cells are updated.
+Physical screen refresh remains independent. Continuous run can use a CPU
+core; stop when not needed. Initial signals are deterministic demo data.
+
+Python 3.9+ with tkinter is the temporary desktop host. It is normally
+available with standard Windows Python installations; Linux may require
+python3-tk. Native arithmetic remains the original Delta and JAM opcodes.
+No new native CLI opcode or hardware screen driver is claimed.
 
 Verify from checkout:
 
     python c/fb/fb.py
     python c/fb/canvas.py --verify
+    python c/fb/canvas.py --verify-desktop
 
-For an ordinary RGB24 PPM image:
+For ordinary RGB24 PPM output:
 
     python c/fb/fb.py --out fabrik.ppm
 
-Linux: 324 native JAMFLIP tiles, 1296 color cells, single np, local angle,
-reversal and source preservation; 3 coherent canvas tiks; HTTP run event
-and foreign-origin rejection verified locally. Windows installation and initial canvas launch confirmed by the user.
-The initial Play request returned 403; the referrer policy was corrected.
-Linux HTTP regression: two valid run requests advanced two tiks; null,
-foreign and missing origins were rejected without advancing the register.
-Actual browser-click retest pending (local Chromium policy blocked navigation). C interface is uncompiled; no new native
-CLI opcode or hardware screen driver. No projection or full-tik speed claim.
+Linux x86-64, shipped kvante ELF blob 14f22868de3a2c74babf9caf68b6b98bc7cf050a:
+324 native JAMFLIP tiles, 1296 RGB cells, single-np isolation, inverse,
+local angle, source preservation and three coherent tiks passed. Tk 8.6
+under Xvfb: five completion-driven tiks, stop at three, resume, stop at
+five, no pending event, persistent 1296 canvas items and immutable source
+passed. The verification watchdog is test-only. Windows desktop retest
+outstanding; no end-to-end speed measurement. The C interface is uncompiled.
