@@ -11,8 +11,13 @@
 
 ## Start
 
+```sh
+git clone https://github.com/Ailol/kvante-c.git
+```
 
-## Install locally 
+## Install locally
+
+From the `kvante-c` checkout:
 
 ```powershell
 .\nano-pulse.bat
@@ -61,7 +66,9 @@ Expected inference: `D7D7D7D7D7D7D7D7` + 15 × `2727272727272726`.
 
 Linux regression requires Python 3. File execution retains its legacy mapping; inference executes deterministic vector operations. Tiks converts 100 ns ticks, not measured latency.
 
-[Reference](https://github.com/Ailol/kvante-c/blob/gp/phile/REFERENCE.md) · [Release source](https://github.com/Ailol/kvante-c/tree/gp/phile)
+[Reference](REFERENCE.md) · [Source archive](https://github.com/Ailol/kvante-c/archive/refs/heads/main.zip)
+
+<sub>The checked-in kvante.zip is an earlier snapshot with unconfirmed integrity; use the Git checkout or GitHub source archive.</sub>
 
 **Respect the scales. Respect the senses.**
 
