@@ -4,44 +4,30 @@
 
 # Mikro · nano pulse
 
-**Elektrikal · и** — native opcode formation, file execution and semantic inference.
+**Elektrikal · и** · native opcodes · x86-64 · AVX2
 
-```text
-[= · ~ · ≡ · ∿]
+![Signal · Elektrikal · Quant · Pheel · Tiks](docs/svg/formation.svg)
 
-mikro [sec]
-    nano pulse
-        Signal
-            Elektrikal
-                Quant
-                    Pheel
-                        Tiks
-```
-
-![Formation](docs/svg/formation.svg)
-
-| Command | Version | Responsibility |
-| --- | :---: | --- |
-| `kvante -` | **и** | File execution |
-| `infer ~` | **и** | Semantic inference |
+| Command | Formation |
+| --- | --- |
+| `kvante -` | File execution |
+| `infer ~` | Semantic inference |
 
 ## Start [≡]
 
-Windows x64 / Linux x86-64 · AVX2 · no runtime compiler.
+Windows x64 / Linux x86-64 · no runtime compiler. 
 
-**Windows · PowerShell**
-
+**Windows**
 ```powershell
 git clone -b gp/phile https://github.com/Ailol/kvante-c.git; if ($?) { Set-Location kvante-c; .\nano-pulse.bat }
 ```
 
 **Linux**
-
 ```sh
 git clone -b gp/phile https://github.com/Ailol/kvante-c.git && cd kvante-c && sh ./nano-pulse.bat
 ```
 
-Nano Pulse installs both primary commands and the legacy `wave` alias in the user's `.local/bin` and runs the bundled sample through both routes. Reopen the terminal to refresh PATH. Existing `install.bat` and `install.sh` remain compatibility launchers on the release branch.
+Nano Pulse installs to `.local/bin` and runs the bundled sample. Reopen the terminal for PATH.
 
 ![Mikro startup](docs/svg/hosts.svg)
 
@@ -52,8 +38,7 @@ kvante - sample.kv
 infer ~ sample.kv
 ```
 
-
-`infer - sample.kv` is equivalent to `infer ~ sample.kv`. Bare `~` is supported even when the shell expands it to the home directory. The legacy `wave '~' sample.kv` remains available.
+`infer -` is equivalent to `infer ~`; `wave '~'` remains compatible.
 
 ## Tiks
 
@@ -62,18 +47,18 @@ kvante --tiks nano 316425
 kvante --tiks pico 316425
 ```
 
-Expected: `31642500 ns` · `31642500000 ps`.
+`31642500 ns` · `31642500000 ps`
 
-## Verify
-
-Infer sample: `D7D7D7D7D7D7D7D7`, followed by fifteen `2727272727272726` lanes.
+## Verify [≡]
 
 ```sh
 sh tests/test-phile.sh ./kvante && python3 tests/test-elektrikal.py ./kvante && sh tests/test-routes.sh ./kvante
 ```
 
-Linux developer tests require Python 3. Native file execution retains its legacy mapping; Infer performs deterministic vector arithmetic through Wave. Tiks converts supplied ticks, not measured startup latency.
+Expected inference: `D7D7D7D7D7D7D7D7` + 15 × `2727272727272726`.
 
-[Full technical reference](REFERENCE.md) · [Native release source](https://github.com/Ailol/kvante-c/tree/gp/phile)
+Linux regression requires Python 3. File execution retains its legacy mapping; inference executes deterministic vector operations. Tiks converts 100 ns ticks, not measured latency.
+
+[Reference](REFERENCE.md) · [Release source](https://github.com/Ailol/kvante-c/tree/gp/phile)
 
 **Respect the scales. Respect the senses.**
