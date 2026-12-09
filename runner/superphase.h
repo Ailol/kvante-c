@@ -1,4 +1,4 @@
-__asm__(".text\n.p2align 4\n.global KvSuperphase\nKvSuperphase:\n.incbin \"timd/superphase.op\"\n.global KvSuperphaseEnd\nKvSuperphaseEnd:\n");
+__asm__(".text\n.p2align 4\n.global KvSuperphase\nKvSuperphase:\n.incbin \"superphase/superphase.op\"\n.global KvSuperphaseEnd\nKvSuperphaseEnd:\n");
 extern unsigned char KvSuperphase[],KvSuperphaseEnd[];
 typedef unsigned (__attribute__((ms_abi)) *PhaseKernel)(void *);
 #define PHASE_SITES (36u*36u*36u)
