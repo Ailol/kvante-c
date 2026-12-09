@@ -117,9 +117,11 @@ static int print_vector(const Size *a) {
     }
     return write_stdout(text,j);
 }
+#include "timd.h"
 static int semantic(const Char *src,const Char *ctxfile) {
     long r=read_all(src); if (r<=0 || r>LIMIT || input[r-1]!=0) return 3;
     Size n=(Size)r; int need_avx=0;
+    if(n==2 && input[0]==12) return timd_run(ctxfile);
     for (Size i=0;i+1<n;++i) {
         unsigned op=input[i]; if (op<3||op>9) return 3;
         if (op<=5) need_avx=1; stream[i]=input[i];
@@ -149,6 +151,7 @@ static int semantic(const Char *src,const Char *ctxfile) {
     return rc?rc:print_vector(signal.a);
 }
 static int emit_op(const Char *op,const Char *out) {
+    if(eq(op,"0C")||eq(op,"0c")){unsigned n=timd_emit();return n?save(out,n):3;}
     if (op[0]!='0'||op[1]<'0'||op[1]>'9'||op[2]) return 2;
     unsigned len=ElektrikalBus((unsigned)(op[1]-'0'),code,sizeof code);
     return len?save(out,len):3;
