@@ -20,7 +20,7 @@ def native(code=None, context=Ctx):
         raise SystemExit('x86-64 required')
     if code is None:
         code = bytes.fromhex(HEX.read_text())
-    allowed = {Ctx: '12a5c0c9e85771881bf649ba8b4e79d146f40032990a38f6a0ff151df6db2476', P*6: '1cb8825982bcfb934680e7dc09e8ebbfbc32911e80451f90ea71c04af8c9a59e'}
+    allowed = {P*16: 'c6baac232cda82fef1b270b1c2163aa1bba9fa8050756975658177c3ffb26c4a', Ctx: '12a5c0c9e85771881bf649ba8b4e79d146f40032990a38f6a0ff151df6db2476', P*6: '1cb8825982bcfb934680e7dc09e8ebbfbc32911e80451f90ea71c04af8c9a59e'}
     if hashlib.sha256(code).hexdigest() != allowed.get(context):
         raise SystemExit('unexpected native opcode bytes')
     if os.name == 'nt':
