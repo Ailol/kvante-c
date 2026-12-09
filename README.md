@@ -44,9 +44,8 @@ infer ~ sample.kv
 
 <div align="center">
  
-## 1 c function to rule them all
-
-<img width="65%" alt="image" src="https://github.com/user-attachments/assets/2ca31b64-065d-4018-a8d7-f566c89f280d" />
+## jamming in programming(!)
+<img width="65%" alt="jambased" src="https://github.com/user-attachments/assets/ae8bdc79-8b62-46bf-8b7b-1412be3232ec" />
 
 
 **Elektrikal · и** · native opcodes · x86-64 · AVX2
