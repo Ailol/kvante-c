@@ -173,10 +173,12 @@ kvante-c/
 ├── benchmarks/        # Original benchmark sources
 ├── legacy/            # Original artifacts
 ├── docs/svg/          # Formation and levels
-└── kvante.zip         # Distribution
+└── kvante.zip         # Earlier distribution snapshot
 ```
 
-Developer rebuild (Linux, Clang/LLD/Python 3): sh runner/build.sh.
+Developer rebuild (Linux, Clang/LLD/Python 3): `sh runner/build.sh`.
+
+For the latest source and binaries, clone `gp/phile` or use its GitHub source archive. The checked-in `kvante.zip` is an earlier snapshot; it does not include the new two-command interface.
 
 Original Elektrikal drawing:
 
