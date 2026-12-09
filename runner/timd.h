@@ -1,4 +1,7 @@
-__asm__(".text\n.p2align 4\n.global KvTimd\nKvTimd:\n.incbin \"supercell/supercell.op\"\n.global KvTimdEnd\nKvTimdEnd:\n");
+#define KV_SUPERCELL_OPCODE_ONLY
+#include "../supercell.h"
+#undef KV_SUPERCELL_OPCODE_ONLY
+__asm__(".text\n.p2align 4\n.global KvTimd\nKvTimd:\n.incbin \"" KV_SUPERCELL_NATIVE "\"\n.global KvTimdEnd\nKvTimdEnd:\n");
 extern unsigned char KvTimd[],KvTimdEnd[];
 typedef unsigned (__attribute__((ms_abi)) *TimdKernel)(void *);
 static struct { union { Size w[64]; Size couplings[2][32]; Size phibres[4][16]; }; Size v[64],known[64],candidate_known[64],field[64],admitted[64],pulse; } timd_signal;
