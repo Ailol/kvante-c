@@ -23,7 +23,7 @@ mikro [sec]
 | Command | Version | Responsibility |
 | --- | :---: | --- |
 | `kvante -` | **и** | File execution |
-| `wave ~` | **и** | Semantic inference |
+| `infer ~` | **и** | Semantic inference |
 
 ## Start [≡]
 
@@ -41,7 +41,7 @@ git clone -b gp/phile https://github.com/Ailol/kvante-c.git; if ($?) { Set-Locat
 git clone -b gp/phile https://github.com/Ailol/kvante-c.git && cd kvante-c && sh ./nano-pulse.bat
 ```
 
-Nano Pulse installs both commands in the user's `.local/bin` and runs the bundled sample through both routes. Reopen the terminal to refresh PATH. Existing `install.bat` and `install.sh` remain compatibility launchers on the release branch.
+Nano Pulse installs both primary commands and the legacy `wave` alias in the user's `.local/bin` and runs the bundled sample through both routes. Reopen the terminal to refresh PATH. Existing `install.bat` and `install.sh` remain compatibility launchers on the release branch.
 
 ![Mikro startup](docs/svg/hosts.svg)
 
@@ -49,8 +49,11 @@ Nano Pulse installs both commands in the user's `.local/bin` and runs the bundle
 
 ```sh
 kvante - sample.kv
-wave '~' sample.kv
+infer ~ sample.kv
 ```
+
+
+`infer - sample.kv` is equivalent to `infer ~ sample.kv`. Bare `~` is supported even when the shell expands it to the home directory. The legacy `wave '~' sample.kv` remains available.
 
 ## Tiks
 
@@ -63,13 +66,13 @@ Expected: `31642500 ns` · `31642500000 ps`.
 
 ## Verify
 
-Wave sample: `D7D7D7D7D7D7D7D7`, followed by fifteen `2727272727272726` lanes.
+Infer sample: `D7D7D7D7D7D7D7D7`, followed by fifteen `2727272727272726` lanes.
 
 ```sh
 sh tests/test-phile.sh ./kvante && python3 tests/test-elektrikal.py ./kvante && sh tests/test-routes.sh ./kvante
 ```
 
-Linux developer tests require Python 3. Native file execution retains its legacy mapping; Wave performs deterministic vector arithmetic. Tiks converts supplied ticks, not measured startup latency.
+Linux developer tests require Python 3. Native file execution retains its legacy mapping; Infer performs deterministic vector arithmetic through Wave. Tiks converts supplied ticks, not measured startup latency.
 
 [Full technical reference](REFERENCE.md) · [Native release source](https://github.com/Ailol/kvante-c/tree/gp/phile)
 

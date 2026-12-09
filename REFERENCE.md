@@ -2,7 +2,9 @@
 
 **Native opcode formation · file execution · semantic inference**
 
-**Version · и** — `kvante` & `wave`.
+**Version · и** — `kvante` & `infer`.
+
+Primary inference: `infer ~ sample.kv` or `infer - sample.kv`. Both accept the same optional context file. Bare `~` is accepted as either a literal tilde or the shell-expanded home directory. The `wave '~'` commands below remain compatible. Infer is a small platform launcher around the existing native engine; it does not add another computational kernel.
 
 | Formation | Version | Responsibility |
 | --- | :---: | --- |
