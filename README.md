@@ -56,3 +56,17 @@ kvante-nano/
     ├── carry_phold.c         # Branchless helical carry-walk & 2nd-degree phold stream
     └── pipeline.kv           # 6-byte chained silicon opcode pipeline
 ```
+
+## Phile mode (runner boundary)
+
+```sh
+kvante sample.kv
+kvante -o sample.phile sample.kv
+kvante sample.phile
+```
+
+The original runner's byte mapping is retained: each nonzero input byte until the first NUL emits `c5 fd ef c0` (vpxor ymm0, ymm0, ymm0), followed by `c3` (ret). This is a byte-stream execution demonstration, **not a C compiler or a semantic Kvante opcode implementation**. The tier table above is illustrative, not measured throughput. The replacement runner does not print the previous Windows hardcoded showcase banner.
+
+Export writes only the native bytes, without executing them or overwriting an existing file. Replay validates the existing emitter's instruction sequence, then runs the exact bytes without lowering. Execution uses RW memory followed by RX, not permanent RWX. Input is bounded at 4095 bytes; output at 16381 bytes. x86-64 Linux and Windows only; AVX2 plus OS AVX state support is required for nonempty instruction streams. No runtime compiler or libc is needed. Build tooling (Clang/LLD and Python for hex serialization) is only used to regenerate distributions. The earlier macOS/BSD support claim is not established by an ELF/PE binary pair.
+
+Exit codes: 0 success, 1 write failure, 2 bad arguments, 3 invalid/missing input, 4 executable memory/CPU unavailable. A partial output may remain after an I/O error. Rebuild: `sh runner/build.sh`. Verify on Linux: `sh tests/test-phile.sh`. Windows binary is cross-built; runtime verification remains pending.
