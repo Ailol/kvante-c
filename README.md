@@ -1,8 +1,15 @@
 <div align="center">
-<img width="1890" height="832" alt="Nano Expression — GCD Dedication" src="https://github.com/user-attachments/assets/2ca33362-1c93-418a-ad18-6bdcc3af67f4" />
+<img width="1831" height="859" alt="Neon Nano Scale Interface (1)" src="https://github.com/user-attachments/assets/0da5f774-10a9-4e43-a2d4-944a9094a938" />
+
 </div>
 
-# Mikro · nano pulse
+
+<br/>
+<br/>
+
+<img width="2172" height="724" alt="Nano Supercell Logic Schematic (1)" src="https://github.com/user-attachments/assets/6c3c6e21-c7ac-4f9a-bbd5-e9897290f382" />
+
+# nano pulse
 
 **Elektrikal · и** · native opcodes · x86-64 · AVX2
 
@@ -62,3 +69,6 @@ Linux regression requires Python 3. File execution retains its legacy mapping; i
 [Reference](https://github.com/Ailol/kvante-c/blob/gp/phile/REFERENCE.md) · [Release source](https://github.com/Ailol/kvante-c/tree/gp/phile)
 
 **Respect the scales. Respect the senses.**
+
+<img width="30%" alt="Neon NANO DIVISION Emblem" src="https://github.com/user-attachments/assets/79d883e3-c410-4d0b-8511-64b078fc2ed3" />
+
