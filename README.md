@@ -1,3 +1,4 @@
+<div align="center">
 <img width="85%" alt="Neon Nano Scale Interface (1)" src="https://github.com/user-attachments/assets/0da5f774-10a9-4e43-a2d4-944a9094a938" />
 
 
@@ -6,7 +7,6 @@
 
 </div>
 
-<div align="center">
 <img width="300" height="115" alt="download" src="https://github.com/user-attachments/assets/c7d22100-81b3-4a90-9152-18dd40ada3ff" />
 </div>
 
